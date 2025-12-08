@@ -1,0 +1,412 @@
+═══════════════════════════════════════════════════════════════════════════════
+    HƯỚNG DẪN KỸ THUẬT VÀ THAM SỐ - HIỆU ỨNG ANIMATION
+    File: animation_manager.py
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 MỤC LỤC:
+1. Cascade Reveal Animation (Hiệu ứng mở ô dạng sóng)
+2. Shatter Effect (Hiệu ứng vỡ ô)
+3. Screen Shake (Hiệu ứng rung màn hình)
+4. Explosion Effect (Hiệu ứng nổ bom)
+5. Particle System (Hệ thống hạt)
+6. Easing Functions (Hàm làm mượt animation)
+
+═══════════════════════════════════════════════════════════════════════════════
+1. CASCADE REVEAL ANIMATION (Hiệu ứng mở ô dạng sóng)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class AnimationManager
+📍 HÀM CHÍNH: queue_cascade_reveal(), update(), get_cell_effect()
+
+📝 MÔ TẢ:
+Khi người chơi click vào một ô trống, các ô liền kề sẽ được mở theo hiệu ứng 
+sóng lan tỏa từ điểm click. Mỗi ô có delay dựa trên khoảng cách từ điểm gốc.
+
+🔧 CÁCH THỰC HIỆN:
+1. Tính khoảng cách từ ô được click đến các ô cần mở
+2. Gán delay cho mỗi ô dựa trên khoảng cách
+3. Áp dụng animation với scale, alpha, và offset_y
+4. Sử dụng easing function để tạo hiệu ứng "pop"
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ cascade_delay_per_distance          │ 0.03     │ Delay (giây) cho mỗi đơn  │
+│                                      │          │ vị khoảng cách. Tăng để    │
+│                                      │          │ làm chậm hiệu ứng sóng     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ max_cascade_delay                   │ 0.5      │ Delay tối đa (giây).      │
+│                                      │          │ Giới hạn delay để không    │
+│                                      │          │ quá chậm                   │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ duration                            │ 0.15     │ Thời gian animation mỗi ô │
+│ (trong CellAnimation)               │          │ (giây). Giảm để nhanh hơn  │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ scale (start)                       │ 0.5      │ Kích thước ban đầu (0.5 = │
+│                                      │          │ 50%). Tăng để bắt đầu lớn │
+│                                      │          │ hơn                       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ alpha (start)                       │ 0        │ Độ trong suốt ban đầu      │
+│                                      │          │ (0 = hoàn toàn trong suốt) │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ offset_y (start)                    │ -5       │ Vị trí Y ban đầu (âm =     │
+│                                      │          │ ở trên). Tăng để nhảy cao │
+│                                      │          │ hơn                       │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 254-255: cascade_delay_per_distance, max_cascade_delay
+- Dòng 146-147: duration trong CellAnimation
+- Dòng 298-300: scale, alpha, offset_y ban đầu
+- Dòng 336-338: Cập nhật scale, alpha, offset_y trong update()
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để làm chậm hiệu ứng sóng:
+    self.cascade_delay_per_distance = 0.05  # Tăng từ 0.03
+    self.max_cascade_delay = 0.8            # Tăng từ 0.5
+
+Để làm nhanh hơn:
+    self.cascade_delay_per_distance = 0.01  # Giảm từ 0.03
+    self.duration = 0.1                     # Giảm từ 0.15 (trong CellAnimation)
+
+Để tạo hiệu ứng "bounce" mạnh hơn:
+    # Trong queue_cascade_reveal(), thay đổi:
+    offset_y=-10  # Tăng từ -5
+
+═══════════════════════════════════════════════════════════════════════════════
+2. SHATTER EFFECT (Hiệu ứng vỡ ô)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class AnimationManager
+📍 HÀM CHÍNH: create_shatter_effect()
+
+📝 MÔ TẢ:
+Khi một ô được mở, nó sẽ vỡ thành nhiều mảnh bay ra ngoài, tạo hiệu ứng động 
+và sống động. Mỗi mảnh có vật lý riêng (vận tốc, trọng lực, xoay).
+
+🔧 CÁCH THỰC HIỆN:
+1. Chia ô thành grid 3x3 hoặc 4x4 mảnh
+2. Mỗi mảnh bay ra từ tâm với vận tốc và góc ngẫu nhiên
+3. Áp dụng trọng lực và lực cản không khí
+4. Mảnh mờ dần và biến mất theo thời gian
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ grid_size                           │ 3        │ Số mảnh mỗi chiều (3x3 =  │
+│ (trong create_shatter_effect)       │          │ 9 mảnh). Tăng để nhiều    │
+│                                      │          │ mảnh hơn (4x4 = 16 mảnh)  │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ speed (vận tốc mảnh)                │ 2-5      │ Vận tốc bay ra (pixels/   │
+│                                      │          │ frame). Tăng để bay nhanh │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ gravity (CellFragment)              │ 0.4      │ Trọng lực (pixels/frame²) │
+│                                      │          │ Tăng để rơi nhanh hơn     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ decay (CellFragment)                │ 0.025    │ Tốc độ mờ dần (mỗi frame) │
+│                                      │          │ Tăng để biến mất nhanh     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ rotation_speed                      │ -15 đến  │ Tốc độ xoay (độ/frame)    │
+│                                      │ +15      │ Tăng để xoay nhanh hơn    │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ vx *= 0.97 (air resistance)         │ 0.97     │ Lực cản không khí. Giảm  │
+│                                      │          │ để bay xa hơn             │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 393: grid_size = 3
+- Dòng 408-410: speed, vx, vy
+- Dòng 93: gravity = 0.4
+- Dòng 92: decay = 0.025
+- Dòng 100: vx *= 0.97 (air resistance)
+- Dòng 427: rotation_speed
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để tạo nhiều mảnh hơn:
+    grid_size = 4  # Thay đổi từ 3 thành 4 (16 mảnh thay vì 9)
+
+Để mảnh bay nhanh hơn:
+    speed = random.uniform(4, 8)  # Tăng từ 2-5
+
+Để mảnh rơi nhanh hơn:
+    # Trong CellFragment.__init__:
+    gravity=0.6  # Tăng từ 0.4
+
+Để tắt hiệu ứng shatter:
+    self.shatter_enabled = False  # Trong AnimationManager.__init__
+
+═══════════════════════════════════════════════════════════════════════════════
+3. SCREEN SHAKE (Hiệu ứng rung màn hình)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class ScreenShake
+📍 HÀM CHÍNH: start(), update(), get_offset()
+
+📝 MÔ TẢ:
+Khi bom nổ, màn hình sẽ rung lắc để tạo cảm giác mạnh mẽ và sống động. Hiệu ứng 
+giảm dần theo thời gian.
+
+🔧 CÁCH THỰC HIỆN:
+1. Tạo offset ngẫu nhiên cho X và Y mỗi frame
+2. Giảm intensity theo thời gian (decay)
+3. Áp dụng offset vào vị trí vẽ của tất cả elements
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ intensity                            │ 15       │ Cường độ rung (pixels).    │
+│ (trong start())                      │          │ Tăng để rung mạnh hơn      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ duration                             │ 0.5      │ Thời gian rung (giây)     │
+│ (trong start())                      │          │ Tăng để rung lâu hơn       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ decay                                │ 0.9      │ Hệ số giảm dần (mỗi frame)│
+│                                      │          │ Giảm để giảm nhanh hơn     │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 178: decay = 0.9
+- Dòng 180-181: intensity, duration trong start()
+- Dòng 202: current_intensity = self.intensity * (1 - progress)
+- Dòng 205-206: offset_x, offset_y ngẫu nhiên
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để rung mạnh hơn:
+    self.screen_shake.start(intensity=25, duration=0.6)  # Tăng intensity và duration
+
+Để rung nhẹ hơn:
+    self.screen_shake.start(intensity=8, duration=0.3)  # Giảm cả hai
+
+Để rung giảm nhanh hơn:
+    # Trong ScreenShake.__init__:
+    self.decay = 0.85  # Giảm từ 0.9
+
+═══════════════════════════════════════════════════════════════════════════════
+4. EXPLOSION EFFECT (Hiệu ứng nổ bom)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class AnimationManager
+📍 HÀM CHÍNH: trigger_explosion()
+
+📝 MÔ TẢ:
+Khi bom nổ, tạo nhiều particles (lửa, khói, mảnh vỡ) bay ra từ tâm, kết hợp 
+với screen shake để tạo hiệu ứng mạnh mẽ.
+
+🔧 CÁCH THỰC HIỆN:
+1. Tạo screen shake
+2. Tạo fire/explosion particles (màu cam/vàng/đỏ)
+3. Tạo debris fragments (mảnh vỡ màu xám)
+4. Tạo smoke particles (khói màu xám)
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shake_intensity                      │ 20       │ Cường độ rung khi nổ      │
+│                                      │          │ (pixels)                   │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shake_duration                       │ 0.4      │ Thời gian rung (giây)     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ Số lượng fire particles             │ 20       │ Số hạt lửa. Tăng để nhiều │
+│                                      │          │ hơn                       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ Số lượng debris fragments           │ 12       │ Số mảnh vỡ. Tăng để nhiều │
+│                                      │          │ hơn                       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ Số lượng smoke particles            │ 8        │ Số hạt khói. Tăng để nhiều│
+│                                      │          │ hơn                       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ speed (fire particles)               │ 3-8      │ Vận tốc bay ra (pixels/   │
+│                                      │          │ frame)                     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ size (fire particles)               │ 4-10     │ Kích thước hạt (pixels)   │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 460-470: trigger_explosion() - tham số và screen shake
+- Dòng 479: for _ in range(20) - số fire particles
+- Dòng 481: speed = random.uniform(3, 8)
+- Dòng 488: size = random.uniform(4, 10)
+- Dòng 502: for _ in range(12) - số debris fragments
+- Dòng 527: for _ in range(8) - số smoke particles
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để tạo vụ nổ lớn hơn:
+    # Tăng số lượng particles:
+    for _ in range(30):  # Thay vì 20 (fire)
+    for _ in range(18):  # Thay vì 12 (debris)
+    
+    # Tăng vận tốc:
+    speed = random.uniform(5, 12)  # Thay vì 3-8
+    
+    # Tăng kích thước:
+    size = random.uniform(6, 15)  # Thay vì 4-10
+
+Để tạo vụ nổ nhẹ hơn:
+    # Giảm số lượng:
+    for _ in range(10):  # Fire particles
+    for _ in range(6):   # Debris
+    
+    # Giảm vận tốc:
+    speed = random.uniform(2, 5)
+
+═══════════════════════════════════════════════════════════════════════════════
+5. PARTICLE SYSTEM (Hệ thống hạt)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class Particle
+📍 HÀM CHÍNH: update(), draw()
+
+📝 MÔ TẢ:
+Hệ thống hạt linh hoạt để tạo các hiệu ứng như bụi, lửa, khói, v.v. Mỗi hạt có 
+vật lý riêng và tự động cập nhật.
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ life                                 │ 1.0      │ Tuổi thọ hạt (1.0 = đầy,  │
+│                                      │          │ 0.0 = chết)                │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ decay                                │ 0.02     │ Tốc độ giảm life (mỗi     │
+│                                      │          │ frame). Tăng để chết nhanh│
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ gravity                              │ 0.3      │ Trọng lực (pixels/frame²) │
+│                                      │          │ Âm để bay lên             │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ vx *= 0.98 (air resistance)          │ 0.98     │ Lực cản không khí         │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 34-36: life, decay, gravity trong Particle
+- Dòng 44-45: vy += gravity, vx *= 0.98
+- Dòng 47: life -= decay
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để hạt sống lâu hơn:
+    decay=0.01  # Giảm từ 0.02
+
+Để hạt bay lên (như khói):
+    gravity=-0.05  # Âm để bay lên
+
+Để hạt bay xa hơn:
+    vx *= 0.99  # Giảm lực cản (tăng từ 0.98)
+
+═══════════════════════════════════════════════════════════════════════════════
+6. EASING FUNCTIONS (Hàm làm mượt animation)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: animation_manager.py - Class EasingFunctions
+📍 HÀM CHÍNH: ease_out_back()
+
+📝 MÔ TẢ:
+Hàm easing tạo hiệu ứng "overshoot" - animation sẽ vượt quá mục tiêu một chút 
+rồi quay lại, tạo cảm giác "bounce" tự nhiên.
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ c1                                   │ 1.70158  │ Hệ số overshoot. Tăng để   │
+│                                      │          │ bounce mạnh hơn            │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 161-165: ease_out_back() function
+- Dòng 163: c1 = 1.70158
+- Dòng 333: eased = EasingFunctions.ease_out_back(progress)
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để bounce mạnh hơn:
+    c1 = 2.5  # Tăng từ 1.70158
+
+Để bounce nhẹ hơn:
+    c1 = 1.2  # Giảm từ 1.70158
+
+Để không có bounce (linear):
+    # Thay thế ease_out_back bằng:
+    return t  # Linear interpolation
+
+═══════════════════════════════════════════════════════════════════════════════
+7. CÁCH SỬ DỤNG TRONG CODE
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 KHỞI TẠO:
+    from animation_manager import AnimationManager
+    anim_mgr = AnimationManager()
+
+📍 KHI REVEAL CELLS (Cascade):
+    # Trong gui_game.py, hàm reveal_cells():
+    if self.animation_enabled:
+        self.animation_manager.queue_cascade_reveal(
+            origin_x, origin_y, cell_coords
+        )
+        self._run_cascade_animation(cells_to_reveal)
+
+📍 KHI REVEAL SINGLE CELL (Shatter):
+    # Trong gui_game.py, hàm reveal_cell():
+    if self.animation_enabled:
+        self.animation_manager.create_shatter_effect(
+            screen_x, screen_y, self.cell_size, cell_color
+        )
+
+📍 KHI BOM NỔ (Explosion):
+    # Trong gui_game.py, hàm _handle_mine_explosion():
+    self.animation_manager.trigger_explosion(
+        screen_x, screen_y, self.cell_size,
+        shake_intensity=20, shake_duration=0.4
+    )
+
+📍 UPDATE TRONG GAME LOOP:
+    # Trong gui_game.py, hàm draw() hoặc update():
+    newly_completed = self.animation_manager.update()
+    self.animation_manager.update_particles()
+    
+    # Áp dụng screen shake:
+    shake_x, shake_y = self.animation_manager.get_shake_offset()
+    # Offset tất cả vẽ bằng (shake_x, shake_y)
+
+📍 VẼ PARTICLES:
+    # Trong gui_game.py, sau khi vẽ board:
+    self.animation_manager.draw_particles(self.window)
+
+📍 KIỂM TRA ANIMATION:
+    # Khi vẽ cell, kiểm tra có đang animate không:
+    anim_effect = self.animation_manager.get_cell_effect(x, y)
+    if anim_effect:
+        # Vẽ với animation (scale, alpha, offset)
+        self._draw_animated_cell(node, x, y, anim_effect)
+
+═══════════════════════════════════════════════════════════════════════════════
+8. TỔNG HỢP CÁC THAM SỐ QUAN TRỌNG
+═══════════════════════════════════════════════════════════════════════════════
+
+Để điều chỉnh tốc độ animation tổng thể:
+    self.animation_speed = 1.5  # 1.0 = bình thường, 2.0 = nhanh gấp đôi
+    # Dòng 243 trong AnimationManager.__init__
+
+Để tắt tất cả animations:
+    self.animation_enabled = False  # Trong gui_game.py
+
+Để tắt chỉ shatter effect:
+    self.shatter_enabled = False  # Dòng 248 trong AnimationManager.__init__
+
+═══════════════════════════════════════════════════════════════════════════════
+KẾT THÚC FILE 1 - Xem tiếp file 2 cho UI Effects
+═══════════════════════════════════════════════════════════════════════════════
+
