@@ -1,0 +1,2882 @@
+[
+  {
+    "save_name": "save_20251126_234731",
+    "timestamp": "2025-11-26T23:47:31.793014",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 3,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      1,
+      5
+    ],
+    "board": [
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251126_235634",
+    "timestamp": "2025-11-26T23:56:34.912011",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 7,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      1,
+      7
+    ],
+    "board": [
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 4,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 4,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251127_000620",
+    "timestamp": "2025-11-27T00:06:20.157436",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 13,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      0,
+      3
+    ],
+    "board": [
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "FLAG"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 4,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251127_000907",
+    "timestamp": "2025-11-27T00:09:07.515862",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 9,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      1,
+      4
+    ],
+    "board": [
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251127_002702",
+    "timestamp": "2025-11-27T00:27:02.027366",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 3,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      3,
+      4
+    ],
+    "board": [
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 4,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251127_015223",
+    "timestamp": "2025-11-27T01:52:23.270484",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 24,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      2,
+      4
+    ],
+    "board": [
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251207_183334",
+    "timestamp": "2025-12-07T18:33:34.916105",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 19,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      3,
+      4
+    ],
+    "board": [
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 3,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  },
+  {
+    "save_name": "save_20251207_183618",
+    "timestamp": "2025-12-07T18:36:18.754869",
+    "rows": 9,
+    "cols": 9,
+    "mine_spawn": 0.12,
+    "difficulty_name": "easy",
+    "elapsed_time": 12,
+    "game_started": true,
+    "game_over": false,
+    "first_drop": [
+      3,
+      3
+    ],
+    "board": [
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 0,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 0,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "REVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 3,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": 2,
+          "state": "REVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        }
+      ],
+      [
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 2,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": 1,
+          "state": "UNREVEALED"
+        },
+        {
+          "value": true,
+          "state": "UNREVEALED"
+        }
+      ]
+    ],
+    "revealed_states": []
+  }
+]
