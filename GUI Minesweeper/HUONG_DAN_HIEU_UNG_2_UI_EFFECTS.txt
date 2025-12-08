@@ -1,0 +1,542 @@
+═══════════════════════════════════════════════════════════════════════════════
+    HƯỚNG DẪN KỸ THUẬT VÀ THAM SỐ - HIỆU ỨNG UI
+    Files: modern_button.py, pet_companion.py, gui_game.py
+═══════════════════════════════════════════════════════════════════════════════
+
+📋 MỤC LỤC:
+1. Modern Button Effects (Hiệu ứng nút hiện đại)
+2. Gradient Effects (Hiệu ứng gradient)
+3. Shadow & Glow Effects (Hiệu ứng bóng và phát sáng)
+4. 3D Border Effects (Hiệu ứng viền 3D)
+5. Pet Companion Animations (Animation thú cưng)
+6. Text Effects (Hiệu ứng chữ)
+
+═══════════════════════════════════════════════════════════════════════════════
+1. MODERN BUTTON EFFECTS (Hiệu ứng nút hiện đại)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: modern_button.py - Class ModernButton
+📍 HÀM CHÍNH: update(), draw(), _draw_gradient_button()
+
+📝 MÔ TẢ:
+Hệ thống button với đầy đủ hiệu ứng: hover, press, glow, shadow, gradient.
+Tất cả transitions đều mượt mà với interpolation.
+
+🔧 CÁCH THỰC HIỆN:
+1. Theo dõi trạng thái hover/press với progress (0.0-1.0)
+2. Interpolate màu sắc giữa các trạng thái
+3. Vẽ shadow, glow, gradient, highlight layers
+4. Áp dụng offset khi press để tạo hiệu ứng "nhấn xuống"
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ hover_speed                          │ 0.15     │ Tốc độ transition hover   │
+│                                      │          │ (mỗi frame). Tăng để nhanh│
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ press_speed                          │ 0.3      │ Tốc độ transition press    │
+│                                      │          │ (mỗi frame). Tăng để nhanh│
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_speed                           │ 0.1      │ Tốc độ glow effect        │
+│                                      │          │ (mỗi frame)                │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ press_offset                         │ 3        │ Độ lệch khi nhấn (pixels)│
+│                                      │          │ Tăng để "nhấn sâu" hơn     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_offset                        │ 4        │ Độ lệch shadow (pixels)   │
+│                                      │          │ Tăng để shadow xa hơn     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_alpha                         │ 100      │ Độ trong suốt shadow      │
+│                                      │          │ (0-255). Tăng để đậm hơn   │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_alpha                           │ 50       │ Độ trong suốt glow       │
+│                                      │          │ (0-255). Tăng để sáng hơn  │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_inflate                         │ 8        │ Kích thước glow lớn hơn   │
+│                                      │          │ button (pixels). Tăng để   │
+│                                      │          │ glow rộng hơn             │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ border_radius                        │ 10       │ Bo góc (pixels). Tăng để   │
+│                                      │          │ tròn hơn                   │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 178-180: hover_speed, press_speed, glow_speed
+- Dòng 322: press_offset = int(3 * self.press_progress)
+- Dòng 328: shadow_rect.y += 4 - press_offset
+- Dòng 334: glow_alpha = int(50 * self.glow_progress)
+- Dòng 335: glow_rect = self.rect.inflate(8, 8)
+- Dòng 122: border_radius = 10
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để hover nhanh hơn:
+    self.hover_speed = 0.25  # Tăng từ 0.15
+
+Để glow sáng hơn:
+    glow_alpha = int(100 * self.glow_progress)  # Tăng từ 50
+
+Để shadow đậm hơn:
+    shadow_alpha = int(150 * (1 - self.press_progress * 2))  # Tăng từ 100
+
+Để button "nhấn sâu" hơn:
+    press_offset = int(5 * self.press_progress)  # Tăng từ 3
+
+═══════════════════════════════════════════════════════════════════════════════
+2. GRADIENT EFFECTS (Hiệu ứng gradient)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: modern_button.py - _draw_gradient_button()
+           gui_game.py - draw_gradient_background()
+           gui_vs_mode.py - draw_gradient_background()
+
+📝 MÔ TẢ:
+Tạo hiệu ứng gradient (chuyển màu) cho button và background. Gradient có thể 
+theo chiều dọc (vertical) hoặc ngang (horizontal).
+
+🔧 CÁCH THỰC HIỆN:
+1. Vẽ từng dòng pixel với màu thay đổi dần
+2. Tính toán màu dựa trên vị trí (ratio từ 0.0 đến 1.0)
+3. Áp dụng công thức interpolation cho RGB
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ gradient_intensity                   │ 0.1      │ Cường độ gradient (10%    │
+│ (trong _draw_gradient_button)        │          │ sáng hơn ở trên). Tăng để  │
+│                                      │          │ gradient rõ hơn            │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 444-453: _draw_gradient_button() trong modern_button.py
+- Dòng 450: ratio = y_pos / rect.height
+- Dòng 451-453: Tính màu với gradient_intensity = 0.1
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để gradient rõ hơn:
+    # Trong _draw_gradient_button():
+    r = min(255, int(color[0] * (1 + 0.2 * (1 - ratio))))  # Tăng từ 0.1 lên 0.2
+
+Để gradient ngược (sáng ở dưới):
+    r = min(255, int(color[0] * (1 + 0.1 * ratio)))  # Đổi (1 - ratio) thành ratio
+
+═══════════════════════════════════════════════════════════════════════════════
+3. SHADOW & GLOW EFFECTS (Hiệu ứng bóng và phát sáng)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: modern_button.py - draw()
+           gui_game.py - _draw_exploded_mine() (red glow)
+           gui_vs_mode.py - draw() (glow effects)
+
+📝 MÔ TẢ:
+Shadow tạo độ sâu, glow tạo hiệu ứng phát sáng. Cả hai đều sử dụng alpha 
+transparency để blend với background.
+
+🔧 CÁCH THỰC HIỆN:
+1. Vẽ shadow/glow trên surface riêng với alpha
+2. Blit lên surface chính với blending mode
+3. Điều chỉnh alpha và kích thước để tạo hiệu ứng
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_radius (exploded mine)          │ 0.45     │ Bán kính glow so với cell  │
+│                                      │          │ size. Tăng để lớn hơn      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_alpha_start                     │ 100      │ Alpha ban đầu của glow    │
+│                                      │          │ (0-255)                    │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_alpha_decrement                 │ 30       │ Giảm alpha mỗi layer       │
+│                                      │          │ (tạo fade effect)         │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ glow_layers                          │ 3        │ Số layer glow (nhiều hơn  │
+│                                      │          │ = mượt hơn nhưng chậm hơn) │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 2267-2275: Red glow cho exploded mine trong gui_game.py
+- Dòng 2268: glow_radius = int(self.cell_size * 0.45)
+- Dòng 2270: glow_alpha = 100 - i * 30
+- Dòng 1138-1142: Shockwave glow effect
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để glow lớn hơn:
+    glow_radius = int(self.cell_size * 0.6)  # Tăng từ 0.45
+
+Để glow sáng hơn:
+    glow_alpha = 150 - i * 40  # Tăng từ 100-30
+
+Để glow mượt hơn (nhiều layer):
+    for i in range(5):  # Tăng từ 3
+
+═══════════════════════════════════════════════════════════════════════════════
+4. 3D BORDER EFFECTS (Hiệu ứng viền 3D)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: gui_game.py - _draw_cell_3d_border()
+           modern_button.py - _draw_icon_only() (ICON style)
+
+📝 MÔ TẢ:
+Tạo hiệu ứng viền 3D giống Windows 95/Classic Minesweeper. Có 2 trạng thái:
+- RAISED: Nổi lên (sáng ở trên/trái, tối ở dưới/phải)
+- INSET: Lõm xuống (tối ở trên/trái, sáng ở dưới/phải)
+
+🔧 CÁCH THỰC HIỆN:
+1. Vẽ highlight (sáng) ở cạnh trên và trái
+2. Vẽ shadow (tối) ở cạnh dưới và phải
+3. Có thể vẽ nhiều lớp để tạo độ sâu
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ highlight_color                      │ (255,    │ Màu sáng (trắng)           │
+│                                      │ 255, 255)│                            │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ light_color                          │ (223,    │ Màu sáng nhẹ (xám nhạt)    │
+│                                      │ 223, 223)│                            │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_color                         │ (64,     │ Màu tối (xám đậm)         │
+│                                      │ 64, 64)  │                            │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ dark_color                           │ (128,    │ Màu tối nhẹ (xám vừa)     │
+│                                      │ 128, 128)│                            │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ border_width                         │ 2        │ Độ dày viền (pixels)      │
+│                                      │          │ Tăng để dày hơn           │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 791-812: _draw_cell_3d_border() trong gui_game.py
+- Dòng 2484-2531: _draw_pronounced_3d_border() (Windows 95 style)
+- Dòng 396-419: 3D border cho ICON button trong modern_button.py
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để viền nổi rõ hơn:
+    # Tăng độ tương phản:
+    highlight_color = (255, 255, 255)  # Giữ nguyên
+    shadow_color = (32, 32, 32)        # Tối hơn (giảm từ 64)
+
+Để viền dày hơn:
+    pygame.draw.line(..., width=3)  # Tăng từ 2
+
+Để tạo nhiều lớp (depth hơn):
+    # Vẽ thêm layer:
+    pygame.draw.line(surface, light_color, (x+1, y+1), (x+width-2, y+1), 1)
+    pygame.draw.line(surface, dark_color, (x+width-2, y+height-2), 
+                     (x+width-2, y+1), 1)
+
+═══════════════════════════════════════════════════════════════════════════════
+5. PET COMPANION ANIMATIONS (Animation thú cưng)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: pet_companion.py - Class PetCompanion
+📍 HÀM CHÍNH: update(), draw(), set_state()
+
+📝 MÔ TẢ:
+Thú cưng phản ứng với các sự kiện game: vui khi thắng, buồn khi thua, sợ khi 
+gần bom, v.v. Có animation blink, bounce, particles.
+
+🔧 CÁCH THỰC HIỆN:
+1. Quản lý state (idle, happy, excited, scared, sad, thinking, sleeping)
+2. Animation blink ngẫu nhiên
+3. Bounce animation dựa trên state
+4. Particles (heart, star) khi phản ứng
+5. Speech bubble với text
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ blink_duration                       │ 0.15     │ Thời gian nhắm mắt (giây) │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ next_blink                           │ 2-5      │ Thời gian đến lần blink   │
+│                                      │          │ tiếp theo (giây, ngẫu nhiên)│
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_speed (excited)               │ 10       │ Tần số bounce (rad/s)     │
+│                                      │          │ Tăng để nhanh hơn          │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_amplitude (excited)           │ 5        │ Biên độ bounce (pixels)   │
+│                                      │          │ Tăng để nhảy cao hơn       │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_speed (happy)                 │ 6        │ Tần số bounce khi vui     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_amplitude (happy)             │ 3        │ Biên độ bounce khi vui    │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_speed (scared)                │ 15       │ Tần số rung khi sợ        │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ bounce_amplitude (scared)            │ 2        │ Biên độ rung khi sợ      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ speech_duration                      │ 2.0      │ Thời gian hiển thị speech │
+│                                      │          │ bubble (giây)             │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ particle_life_decay                 │ 0.8      │ Tốc độ mờ dần particle     │
+│                                      │          │ (mỗi giây)                 │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 66-67: blink_duration, next_blink
+- Dòng 202: bounce_offset = math.sin(current_time * 10) * 5 (excited)
+- Dòng 203: bounce_offset = math.sin(current_time * 6) * 3 (happy)
+- Dòng 205: bounce_offset = math.sin(current_time * 15) * 2 (scared)
+- Dòng 84: speech_duration = 2.0
+- Dòng 212: p['life'] -= dt * 0.8
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để blink nhanh hơn:
+    self.next_blink = random.uniform(1, 3)  # Giảm từ 2-5
+
+Để bounce mạnh hơn khi excited:
+    self.bounce_offset = math.sin(current_time * 12) * 8  # Tăng cả speed và amplitude
+
+Để particles sống lâu hơn:
+    p['life'] -= dt * 0.5  # Giảm từ 0.8
+
+Để thay đổi màu pet:
+    self.body_color = (255, 150, 200)  # Màu hồng
+    self.face_color = (30, 30, 30)     # Màu đen đậm hơn
+
+═══════════════════════════════════════════════════════════════════════════════
+6. TEXT EFFECTS (Hiệu ứng chữ)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: gui_game.py - draw_title()
+           gui_vs_mode.py - draw() (text với shadow)
+           modern_button.py - _draw_content() (text shadow)
+
+📝 MÔ TẢ:
+Text với shadow để tạo độ sâu, hoặc với glow để nổi bật. Có thể kết hợp với 
+gradient.
+
+🔧 CÁCH THỰC HIỆN:
+1. Vẽ shadow text trước (màu tối, offset)
+2. Vẽ text chính lên trên
+3. Có thể vẽ nhiều layer shadow để tạo hiệu ứng 3D
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_offset_x                      │ 3-4      │ Độ lệch shadow theo X     │
+│                                      │          │ (pixels)                   │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_offset_y                      │ 3-4      │ Độ lệch shadow theo Y     │
+│                                      │          │ (pixels)                   │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_color                         │ (80,40,0)│ Màu shadow (nâu đậm)      │
+│ (Classic mode)                       │          │                            │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shadow_color                         │ (60,20,10│ Màu shadow (nâu đỏ)       │
+│ (Solver mode)                        │          │                            │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 2874-2882: Text shadow trong gui_game.py (Classic mode)
+- Dòng 2902-2910: Text shadow trong gui_game.py (Solver mode)
+- Dòng 503-508: Text shadow trong modern_button.py
+- Dòng 408-411: Text shadow trong gui_vs_mode.py
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để shadow rõ hơn:
+    shadow_offset_x = 5  # Tăng từ 3-4
+    shadow_offset_y = 5
+    shadow_color = (40, 20, 0)  # Tối hơn
+
+Để tạo hiệu ứng 3D (nhiều layer):
+    # Vẽ shadow nhiều lần với offset khác nhau:
+    for i in range(3):
+        offset = i + 1
+        shadow_text = font.render(text, True, (0, 0, 0))
+        shadow_rect = shadow_text.get_rect(center=(x + offset, y + offset))
+        surface.blit(shadow_text, shadow_rect)
+
+Để tạo text glow:
+    # Vẽ text nhiều lần với alpha giảm dần:
+    for i in range(5):
+        glow_alpha = 50 - i * 10
+        glow_surf = font.render(text, True, (255, 255, 255))
+        glow_surf.set_alpha(glow_alpha)
+        surface.blit(glow_surf, (x - i, y - i))
+
+═══════════════════════════════════════════════════════════════════════════════
+7. FADE EFFECTS (Hiệu ứng mờ dần)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: gui_game.py - draw() (fade overlay)
+           gui_vs_mode.py - draw() (fade overlay)
+
+📝 MÔ TẢ:
+Tạo hiệu ứng mờ dần khi chuyển cảnh hoặc hiển thị overlay. Sử dụng alpha 
+transparency.
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ fade_alpha                          │ 128-200  │ Độ trong suốt overlay     │
+│                                      │          │ (0-255, 128 = 50% mờ)     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ fade_speed                          │ 5        │ Tốc độ fade in/out         │
+│                                      │          │ (alpha per frame)         │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 1575-1590: Fade effect trong gui_game.py
+- Dòng 325-338: Fade effect trong gui_vs_mode.py
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để overlay mờ hơn:
+    fade_alpha = 150  # Giảm từ 200
+
+Để fade nhanh hơn:
+    fade_alpha += 10  # Tăng từ 5
+
+═══════════════════════════════════════════════════════════════════════════════
+8. SHOCKWAVE EFFECT (Hiệu ứng sóng xung kích)
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 VỊ TRÍ: gui_game.py - _start_shockwave(), _update_shockwave(), 
+           _draw_shockwave()
+
+📝 MÔ TẢ:
+Khi bom nổ, tạo sóng xung kích lan tỏa từ tâm. Sử dụng nhiều vòng tròn với 
+alpha giảm dần.
+
+📊 THAM SỐ ĐIỀU CHỈNH:
+
+┌─────────────────────────────────────┬──────────┬────────────────────────────┐
+│ Tham số                             │ Mặc định │ Mô tả                      │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shockwave_radius                    │ 0        │ Bán kính ban đầu (pixels) │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shockwave_speed                     │ 8        │ Tốc độ lan tỏa (pixels/   │
+│                                      │          │ frame)                     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shockwave_max_radius                │ 200      │ Bán kính tối đa (pixels)  │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shockwave_alpha                     │ 150      │ Alpha ban đầu (0-255)     │
+├─────────────────────────────────────┼──────────┼────────────────────────────┤
+│ shockwave_rings                     │ 3        │ Số vòng tròn (nhiều hơn = │
+│                                      │          │ mượt hơn)                 │
+└─────────────────────────────────────┴──────────┴────────────────────────────┘
+
+📍 VỊ TRÍ TRONG CODE:
+- Dòng 1092-1109: _start_shockwave(), _update_shockwave()
+- Dòng 1127-1142: _draw_shockwave()
+
+💡 HƯỚNG DẪN ĐIỀU CHỈNH:
+
+Để shockwave lan nhanh hơn:
+    self.shockwave_speed = 12  # Tăng từ 8
+
+Để shockwave lớn hơn:
+    self.shockwave_max_radius = 300  # Tăng từ 200
+
+Để shockwave rõ hơn:
+    shockwave_alpha = 200  # Tăng từ 150
+    shockwave_rings = 5    # Tăng từ 3
+
+═══════════════════════════════════════════════════════════════════════════════
+9. CÁCH SỬ DỤNG TRONG CODE
+═══════════════════════════════════════════════════════════════════════════════
+
+📍 TẠO BUTTON VỚI HIỆU ỨNG:
+    from modern_button import ModernButton, ButtonStyle
+    
+    btn = ModernButton(
+        x=100, y=100, width=200, height=50,
+        text="PLAY", style=ButtonStyle.PRIMARY,
+        border_radius=10
+    )
+    
+    # Trong game loop:
+    btn.update(mouse_pos, dt)
+    btn.draw(screen)
+    if btn.handle_event(event):
+        print("Clicked!")
+
+📍 TẠO PET COMPANION:
+    from pet_companion import PetCompanion
+    
+    pet = PetCompanion(x=750, y=550, size=60)
+    
+    # Phản ứng với events:
+    pet.on_reveal_safe()      # Khi mở ô an toàn
+    pet.on_win()              # Khi thắng
+    pet.on_lose()             # Khi thua
+    pet.on_near_mine()        # Khi gần bom
+    
+    # Trong game loop:
+    pet.update(dt)
+    pet.draw(screen)
+
+📍 VẼ TEXT VỚI SHADOW:
+    font = pygame.font.Font(None, 48)
+    text = font.render("TITLE", True, (255, 255, 255))
+    text_rect = text.get_rect(center=(400, 50))
+    
+    # Vẽ shadow trước:
+    shadow_text = font.render("TITLE", True, (0, 0, 0))
+    shadow_rect = shadow_text.get_rect(center=(403, 53))
+    screen.blit(shadow_text, shadow_rect)
+    
+    # Vẽ text chính:
+    screen.blit(text, text_rect)
+
+📍 VẼ GRADIENT BACKGROUND:
+    # Trong draw():
+    for y in range(screen_height):
+        ratio = y / screen_height
+        r = int(100 + 50 * ratio)  # Từ 100 đến 150
+        g = int(150 + 50 * ratio)  # Từ 150 đến 200
+        b = int(200 + 55 * ratio)  # Từ 200 đến 255
+        pygame.draw.line(screen, (r, g, b), (0, y), (screen_width, y))
+
+═══════════════════════════════════════════════════════════════════════════════
+10. TỔNG HỢP CÁC THAM SỐ QUAN TRỌNG
+═══════════════════════════════════════════════════════════════════════════════
+
+Để tắt tất cả UI effects:
+    # Trong gui_game.py:
+    self.animation_enabled = False  # Tắt animation
+    # Hoặc comment out các hàm vẽ effects
+
+Để điều chỉnh tốc độ tất cả transitions:
+    # Trong modern_button.py:
+    self.hover_speed = 0.25   # Tăng từ 0.15
+    self.press_speed = 0.4    # Tăng từ 0.3
+    self.glow_speed = 0.15    # Tăng từ 0.1
+
+Để thay đổi theme màu:
+    # Trong modern_button.py, STYLE_COLORS:
+    ButtonStyle.PRIMARY: {
+        'base': (100, 150, 255),    # Thay đổi màu
+        'hover': (80, 130, 235),
+        'pressed': (60, 110, 215),
+        'shadow': (40, 90, 195),
+        'text': (255, 255, 255)
+    }
+
+═══════════════════════════════════════════════════════════════════════════════
+KẾT THÚC FILE 2
+═══════════════════════════════════════════════════════════════════════════════
+
+Lưu ý: Tất cả các tham số có thể được điều chỉnh để phù hợp với style game 
+của bạn. Hãy thử nghiệm và tìm ra giá trị phù hợp nhất!
+

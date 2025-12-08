@@ -7,16 +7,16 @@ def main():
     """Hàm chính - hiển thị menu và bắt đầu game dựa trên lựa chọn"""
     while True:
         # Hiển thị menu và nhận lựa chọn từ người dùng
-        print("📋 Đang hiển thị menu...")
+        print(" Đang hiển thị menu...")
         menu = Menu()
         result = menu.run()
         
         # Giải nén kết quả (chế độ, độ khó)
         mode, difficulty = result if isinstance(result, tuple) else (result, None)
-        print(f"✅ Đã chọn: chế độ={mode}, độ khó={difficulty}")
+        print(f" Đã chọn: chế độ={mode}, độ khó={difficulty}")
         
         if mode == 'quit' or mode is None:
-            print("👋 Tạm biệt!")
+            print(" Tạm biệt!")
             break
         
         elif mode == 'classic':
@@ -31,17 +31,17 @@ def main():
                 else:
                     ms = User(20, 30)  # Mặc định
                 
-                print("✅ Đã tạo User object, bắt đầu game...")
+                print(" Đã tạo User object, bắt đầu game...")
                 ms.play()
-                print("✅ Chế độ Classic kết thúc")
+                print(" Chế độ Classic kết thúc")
             except Exception as e:
-                print(f"❌ Lỗi trong chế độ classic: {e}")
+                print(f" Lỗi trong chế độ classic: {e}")
                 import traceback
                 traceback.print_exc()
         
         elif mode == 'solver':
             # Chế độ Solver - AI tự động chơi
-            print("🤖 Đang khởi động Chế độ Solver...")
+            print(" Đang khởi động Chế độ Solver...")
             try:
                 if difficulty:
                     rows, cols, mine_spawn = difficulty['rows'], difficulty['cols'], difficulty['mines']
@@ -50,17 +50,17 @@ def main():
                 else:
                     ms = User(20, 30, color_scheme='solver')  # Mặc định
                 
-                print("✅ Đã tạo User object cho solver...")
+                print(" Đã tạo User object cho solver...")
                 ms.play_solver_mode()
-                print("✅ Chế độ Solver kết thúc")
+                print(" Chế độ Solver kết thúc")
             except Exception as e:
-                print(f"❌ Lỗi trong chế độ solver: {e}")
+                print(f" Lỗi trong chế độ solver: {e}")
                 import traceback
                 traceback.print_exc()
         
         elif mode == 'vs':
             # Chế độ VS - Player vs AI Solver
-            print("🆚 Đang khởi động Chế độ VS...")
+            print(" Đang khởi động Chế độ VS...")
             try:
                 if difficulty:
                     rows, cols, mine_spawn = difficulty['rows'], difficulty['cols'], difficulty['mines']
@@ -73,17 +73,17 @@ def main():
                 else:
                     vs_game = VSMode(12, 12, 0.15, difficulty_level='medium', match_type='best_of_3')
                 
-                print("✅ Đã tạo VSMode object, bắt đầu match...")
+                print(" Đã tạo VSMode object, bắt đầu match...")
                 vs_game.play_vs_mode()
-                print("✅ Chế độ VS kết thúc")
+                print(" Chế độ VS kết thúc")
             except Exception as e:
-                print(f"❌ Lỗi trong chế độ VS: {e}")
+                print(f" Lỗi trong chế độ VS: {e}")
                 import traceback
                 traceback.print_exc()
         
         elif mode == 'vs_load':
             # Load VS Mode save
-            print("🆚 Đang load VS Mode save...")
+            print(" Đang load VS Mode save...")
             try:
                 save_data = difficulty  # difficulty contains the save data
                 rows = save_data.get('rows', 12)
@@ -96,26 +96,25 @@ def main():
                 
                 # Load save data into game
                 if vs_game.load_vs_game(save_data):
-                    print("✅ Đã load VS save, tiếp tục match...")
+                    print(" Đã load VS save, tiếp tục match...")
                     vs_game.play_vs_mode()
                 else:
-                    print("❌ Không thể load VS save")
-                print("✅ Chế độ VS kết thúc")
+                    print(" Không thể load VS save")
+                print(" Chế độ VS kết thúc")
             except Exception as e:
-                print(f"❌ Lỗi khi load VS save: {e}")
+                print(f" Lỗi khi load VS save: {e}")
                 import traceback
                 traceback.print_exc()
         
         # Tutorial được xử lý trong menu, sẽ trả về 'menu' để quay lại vòng lặp
     
     # Dọn dẹp pygame khi thoát
-    print("🧹 Đang dọn dẹp...")
+    print(" Đang dọn dẹp...")
     try:
         import pygame
         pygame.quit()
     except:
         pass
-
 
 if __name__ == '__main__':
     main()
